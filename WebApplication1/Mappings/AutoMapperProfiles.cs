@@ -12,6 +12,8 @@ namespace WebApplication1.Mappings
             CreateMap<AddRegionRequestDto, Region>().ReverseMap();
             CreateMap<AddWalkRequestDto,Walk>().ReverseMap();
             CreateMap<Walk, WalkDto>().ReverseMap();
+            CreateMap<Models.Domain.Difficultys, Models.DTO.DifficultyDto>().ReverseMap();
+            CreateMap<UpdateWalkRequestDto, Walk>().ReverseMap();
         }
     }
 }

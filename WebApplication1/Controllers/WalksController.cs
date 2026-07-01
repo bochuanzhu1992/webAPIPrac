@@ -34,5 +34,46 @@ namespace WebApplication1.Controllers
           var walksDomainModel =  await WalkRepository.GetAll();
           return Ok(mapper.Map<List<WalkDto>>(walksDomainModel));
         }
+
+        //get walk by id
+        [HttpGet]
+        [Route("{id:Guid}")]
+        public async Task<IActionResult> GetById([FromRoute] Guid id)
+        {
+            var walkDomainModel = await WalkRepository.GetByIdAsync(id);
+            if(walkDomainModel == null)
+            {
+                return NotFound();
+            }
+            //map domain model to DTO
+            return Ok(mapper.Map<WalkDto>(walkDomainModel)); 
+        }
+        [HttpPut]
+        [Route("{id:Guid}")]
+        public async Task<IActionResult> Update([FromRoute] Guid id, UpdateWalkRequestDto updateWalkRequestDto)
+        {
+            //Map DTO to Domain Model
+            var walkDomainModel = mapper.Map<Walk>(updateWalkRequestDto);
+            walkDomainModel = await WalkRepository.UpdateAsync(id, walkDomainModel);
+            if(walkDomainModel == null)
+            {
+                return NotFound();
+            }
+            //map domain model to DTO
+            return Ok(mapper.Map<WalkDto>(walkDomainModel));
+        }
+
+        [HttpDelete]
+        [Route("{id:Guid}")]
+        public async Task<IActionResult> Delete([FromRoute] Guid id)
+        {
+            var deleteWalkDomainModel = await WalkRepository.DeleteAsync(id);
+            if(deleteWalkDomainModel == null)
+            {
+                return NotFound();
+            }
+            return Ok(mapper.Map<WalkDto>(deleteWalkDomainModel));
+        }
     }
 }
+ 
